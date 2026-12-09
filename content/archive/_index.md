@@ -1,5 +1,3 @@
 ---
-title: "Archive"
+title: "Posts"
 ---
-
-Old Blogs, that I planned to retire.
