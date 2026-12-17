@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang | default `en` }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {{ partial "head/css.html" . }}
+
+    <link rel="icon" href="{{ .Site.Params.favicon | default `/favicon.png` }}">
+
+    {{ partial "head/meta.html" . }}
+    {{ partial "head/stylesheets.html" . }}
+    {{ partial "head/scripts.html" . }}
+</head>

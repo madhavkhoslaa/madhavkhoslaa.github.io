@@ -1,0 +1,15 @@
+name = "Rusty Poison"
+license = "Apache-2.0"
+licenselink = "https://github.com/RustyDaemon/rusty-poison/blob/master/LICENSE.md"
+description = "A modern Hugo theme for dev bloggers."
+version = "0.4.2"
+
+homepage = "https://github.com/RustyDaemon/rusty-poison"
+demosite = "https://blog.rustydaemon.com"
+
+tags = ["blog", "personal", "dark", "modern", "dev"]
+features = ["blog", "table-of-contents", "series", "projects", "search"]
+
+[author]
+    name = "Rusty Daemon"
+    homepage = "https://github.com/RustyDaemon"

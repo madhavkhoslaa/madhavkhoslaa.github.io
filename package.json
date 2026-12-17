@@ -1,0 +1,12 @@
+{
+  "name": "madhavkhoslaa.github.io",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server -D",
+    "build": "hugo --gc --minify && pagefind --site public",
+    "search": "pagefind --site public"
+  },
+  "workspaces": [
+    "packages/hugoautogen"
+  ]
+}

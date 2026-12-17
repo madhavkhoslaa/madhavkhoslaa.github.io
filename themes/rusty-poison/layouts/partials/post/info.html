@@ -1,0 +1,47 @@
+<header class="post-hero">
+    <div class="meta-line">
+        {{ if .Date }}
+            <time datetime="{{ .Date.Format `2006-01-02T15:04:05Z07:00` }}">{{ .Date.Format "Jan 02, 2006" }}</time>
+            <span class="sep">·</span>
+        {{ end }}
+        <span>{{ .ReadingTime }} min read</span>
+        {{ if .WordCount }}<span class="sep">·</span><span>{{ .WordCount }} words</span>{{ end }}
+    </div>
+
+    {{ with .Params.series }}
+        {{ $seriesURL := print "series/" (. | urlize) }}
+        {{ $seriesPage := $.Site.GetPage $seriesURL }}
+        {{ if $seriesPage }}
+            {{ $seriesLabel := $seriesPage.LinkTitle }}
+            {{ $pages := $seriesPage.Pages.Reverse }}
+            {{ $total := len $pages }}
+            {{ $idx := 0 }}
+            {{ range $i, $p := $pages }}
+                {{ if eq $p.Permalink $.Permalink }}{{ $idx = add $i 1 }}{{ end }}
+            {{ end }}
+            <div class="series-badge">// part of <a href="{{ $seriesPage.RelPermalink }}">{{ $seriesLabel }}</a>{{ if and $idx (gt $total 1) }} <span class="series-progress">· part {{ $idx }} of {{ $total }}</span>{{ end }}</div>
+        {{ end }}
+    {{ end }}
+
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+
+    {{ with .Params.tags }}
+        <ul class="tags">
+            {{ range . }}
+                {{ $tagTerm := . }}
+                {{ $tagPage := $.Site.GetPage (print "tags/" ($tagTerm | urlize)) }}
+                {{ $tagLabel := $tagTerm }}
+                {{ with $tagPage }}{{ $tagLabel = .LinkTitle }}{{ end }}
+                <li><a class="tag" href="{{ "tags/" | absLangURL }}{{ $tagTerm | urlize }}">{{ $tagLabel }}</a></li>
+            {{ end }}
+        </ul>
+    {{ end }}
+
+    {{ with .Params.featuredImage }}
+        <figure class="featured">
+            <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy">
+        </figure>
+    {{ end }}
+</header>

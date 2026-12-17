@@ -1,0 +1,70 @@
+baseURL = "https://madhavkhoslaa.github.io/"
+locale = "en-us"
+title = "Madhav Khosla"
+theme = "rusty-poison"
+enableEmoji = true
+pagination.pagerSize = 10
+
+[params]
+  brand = "Madhav Khosla"
+  description = "Notes from Madhav Khosla."
+  tagline = "// I like Rust, OS and Networking."
+  prompt = "~/you $"
+  showDarkLight = false
+  hideToc = false
+
+  front_page_content = ["posts"]
+
+  menu = [
+    {Name = "posts", URL = "/posts/", HasChildren = false},
+    {Name = "series", URL = "/series/", HasChildren = false},
+    {Name = "tags",  URL = "/tags/", HasChildren = false},
+  ]
+
+  github_url = "https://github.com/madhavkhoslaa"
+  linkedin_url = "https://linkedin.com/in/madhavkhoslaa"
+
+  rss_icon = true
+  rss_section = "posts"
+
+[taxonomies]
+  series = "series"
+  tags   = "tags"
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "series"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
+    style = "monokai"
+    tabWidth = 2
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block  = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+
+[security]
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

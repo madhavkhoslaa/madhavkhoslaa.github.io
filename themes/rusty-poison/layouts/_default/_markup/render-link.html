@@ -1,0 +1,12 @@
+{{- $dest := .Destination -}}
+{{- $isHTTP := or (strings.HasPrefix $dest "http://") (strings.HasPrefix $dest "https://") -}}
+{{- $external := false -}}
+{{- if $isHTTP -}}
+  {{- $siteHost := (urls.Parse .Page.Site.BaseURL).Host -}}
+  {{- $linkHost := (urls.Parse $dest).Host -}}
+  {{- if and $linkHost (ne $linkHost $siteHost) -}}
+    {{- $external = true -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} class="is-external" target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* trim trailing newline */ -}}

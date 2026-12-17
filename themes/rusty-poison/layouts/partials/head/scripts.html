@@ -1,0 +1,38 @@
+{{/* Core JS modules (small IIFEs). Mermaid is built as a separate bundle
+     and fetched at runtime only on pages that contain a diagram. */}}
+
+{{ $modules := slice
+  (resources.Get "js/light_dark.js")
+  (resources.Get "js/panel.js")
+  (resources.Get "js/topbar.js")
+  (resources.Get "js/codeblock.js")
+  (resources.Get "js/progress.js")
+  (resources.Get "js/footnotes.js")
+  (resources.Get "js/lightbox.js")
+  (resources.Get "js/mermaid-loader.js")
+  (resources.Get "js/search.js")
+}}
+
+{{ if not .Site.Params.hideToc }}
+  {{ $modules = $modules | append (resources.Get "js/toc.js") }}
+{{ end }}
+
+{{/* Mermaid + svg-pan-zoom bundled from node_modules into one file.
+     mermaid-loader.js fetches this via a non-static import(window.__mermaidURL)
+     so esbuild leaves it external and the core bundle stays small. */}}
+{{ $mmOpts := dict "target" "es2020" "format" "esm" "minify" hugo.IsProduction }}
+{{ $mermaid := resources.Get "js/_mermaid-bundle.js" | js.Build $mmOpts }}
+{{ if hugo.IsProduction }}
+  {{ $mermaid = $mermaid | fingerprint }}
+{{ end }}
+
+{{/* Core bundle: concat IIFE modules, run through esbuild for minify only. */}}
+{{ $core := $modules | resources.Concat "js/_core.js" }}
+{{ $opts := dict "target" "es2020" "format" "esm" "minify" hugo.IsProduction }}
+{{ $bundle := $core | js.Build $opts }}
+{{ if hugo.IsProduction }}
+  {{ $bundle = $bundle | fingerprint }}
+{{ end }}
+
+<script>window.__mermaidURL = {{ $mermaid.RelPermalink }};</script>
+<script type="module" src="{{ $bundle.RelPermalink }}"></script>

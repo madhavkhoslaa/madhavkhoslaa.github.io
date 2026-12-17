@@ -1,0 +1,14 @@
+{{/* No-flash theme bootstrap. Runs before paint so dark mode is applied
+     before first render, avoiding the white flash. */}}
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var useDark = stored ? stored === 'dark' : prefersDark || true;
+      if (useDark) {
+        document.documentElement.classList.add('dark-theme');
+      }
+    } catch (e) {}
+  })();
+</script>
