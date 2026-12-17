@@ -1,0 +1,8 @@
+<div class="panel-foot">
+    {{ $year := now.Year }}
+    {{ $years := string $year }}
+    {{ with .Site.Params.copyright_start_year }}
+        {{ if lt (int .) $year }}{{ $years = printf "%d–%d" (int .) $year }}{{ end }}
+    {{ end }}
+    <div>© {{ $years }} {{ or .Site.Language.Params.Author.name .Site.Title }}</div>
+</div>

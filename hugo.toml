@@ -7,16 +7,15 @@ pagination.pagerSize = 10
 
 [params]
   brand = "Madhav Khosla"
-  description = "Notes from Madhav Khosla."
+  description = "Software, systems, rust and so on .."
   tagline = "// I like Rust, OS and Networking."
-  prompt = "~/you $"
+  prompt = "~/madhav $"
   showDarkLight = false
   hideToc = false
 
   front_page_content = ["posts"]
 
   menu = [
-    {Name = "posts", URL = "/posts/", HasChildren = false},
     {Name = "series", URL = "/series/", HasChildren = false},
     {Name = "tags",  URL = "/tags/", HasChildren = false},
   ]
